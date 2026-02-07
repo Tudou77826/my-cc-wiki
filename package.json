@@ -1,0 +1,24 @@
+{
+  "name": "claude-code-docs",
+  "version": "1.0.0",
+  "description": "Claude Code 中文文档 - 完整指南与最佳实践",
+  "type": "module",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "keywords": [
+    "claude-code",
+    "anthropic",
+    "ai",
+    "documentation",
+    "chinese",
+    "中文文档"
+  ],
+  "author": "Claude Code 中文文档项目组",
+  "license": "MIT",
+  "devDependencies": {
+    "vitepress": "^1.5.0"
+  }
+}
