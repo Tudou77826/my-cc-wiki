@@ -351,9 +351,8 @@ Write: api/README.md
 
 ## Authentication
 所有端点需要在 Header 中携带 JWT token：
-```
+
 Authorization: Bearer <token>
-```
 
 ## Endpoints
 
@@ -361,22 +360,18 @@ Authorization: Bearer <token>
 注册新用户
 
 **Request:**
-```json
 {
   "name": "John Doe",
   "email": "john@example.com",
   "password": "securepass"
 }
-```
 
 **Response:** 201 Created
-```json
 {
   "id": "uuid-123",
   "name": "John Doe",
   "email": "john@example.com"
 }
-```
 ```
 
 ### Write 策略
