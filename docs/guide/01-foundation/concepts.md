@@ -83,14 +83,13 @@ Claude Code 拥有 200K token 的上下文窗口，可以理解大型代码库�
 ### 会话命令
 
 ```bash
-# 保存当前会话
-User> /save "user-auth"
-
 # 继续最近会话
 $ claude -c
 
-# 恢复命名会话
+# 恢复指定会话
 $ claude -r "user-auth"
+
+# 会话会自动保存
 ```
 
 ### 会话存储

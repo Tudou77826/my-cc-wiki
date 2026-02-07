@@ -146,17 +146,14 @@ claude -r "refactoring" "检查性能问题"
 **会话管理**：
 
 ```bash
-# 查看所有会话
-$ claude --list-sessions
-
-# 会话列表输出：
-# 🔵 auth-feature (2小时前)
-# 🟡 refactoring (昨天)
-# ⚪ bug-fix (3天前)
+# 继续最近会话
+$ claude -c
 
 # 恢复指定会话
-$ claude -r "auth-feature"
-# [加载会话历史和上下文]
+$ claude -r "session-name-or-id"
+
+# 使用搜索词恢复（会打开选择器）
+$ claude -r "auth"
 ```
 
 ### 5. 更新命令
@@ -595,8 +592,7 @@ You> "审查整个功能的代码"
 # 8. 提交代码
 You> "提交这些更改"
 
-# 9. 保存会话
-You> /save "user-auth-complete"
+# 会话已自动保存，可以随时用 claude -c 继续
 ```
 
 ### 示例 2: 代码重构会话
