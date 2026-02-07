@@ -99,8 +99,7 @@ function sidebarGuide() {
       text: '基础入门',
       collapsed: false,
       items: [
-        { text: '产品介绍', link: '/guide/01-foundation/introduction' },
-        { text: '快速开始', link: '/guide/01-foundation/quickstart' },
+        { text: '快速开始', link: '/guide/01-foundation/introduction' },
         { text: '基本概念', link: '/guide/01-foundation/concepts' },
         { text: '配置管理', link: '/guide/01-foundation/configuration' }
       ]

@@ -1,13 +1,13 @@
 ---
-title: 产品介绍
-description: 了解什么是 Claude Code，它的核心特性以及与其他 AI 编程工具的区别
+title: 快速开始
+description: 了解 Claude Code 并在 5 分钟内开始使用
 ---
 
-# 产品介绍
+# 快速开始
 
 ## 什么是 Claude Code？
 
-Claude Code 是 Anthropic 推出的**AI 智能编程助手**，它代表了 AI 辅助编程的新范式。与传统的代码补全工具或聊天机器人不同，Claude Code 是一个真正的 **Agent（智能体）**，它可以：
+Claude Code 是 Anthropic 推出的 **AI 智能编程助手**。与传统的代码补全工具或聊天机器人不同，Claude Code 是一个真正的 **Agent（智能体）**，它可以：
 
 - **理解你的整个代码库**：不仅看到单个文件，还能理解项目结构、依赖关系和业务逻辑
 - **直接采取行动**：不只是提供建议，而是可以编辑文件、运行命令、创建 commits
@@ -18,16 +18,11 @@ Claude Code 是 Anthropic 推出的**AI 智能编程助手**，它代表了 AI �
 
 ### 🧠 智能代码理解
 
-Claude Code 不是一个简单的语法分析器，它真正"理解"代码：
-
 - **上下文感知**：理解函数调用链、数据流、模块依赖
 - **跨文件推理**：追踪跨越多个文件的逻辑和引用
 - **架构理解**：识别设计模式、架构风格和最佳实践
-- **业务逻辑**：从代码和注释中理解业务意图
 
 ### 🛠️ 主动行动能力
-
-Claude Code 可以直接操作你的开发环境：
 
 ```bash
 # 不只是建议，而是直接执行
@@ -47,11 +42,8 @@ Claude Code 可以直接操作你的开发环境：
 - `Write`：创建新文件
 - `Bash`：执行命令
 - `Glob/Grep`：搜索代码
-- 以及更多...
 
 ### 🌐 多平台支持
-
-Claude Code 适应你的工作环境：
 
 | 平台 | 方式 | 特点 |
 |------|------|------|
@@ -60,7 +52,6 @@ Claude Code 适应你的工作环境：
 | **JetBrains** | 插件 | IntelliJ IDEA、PyCharm 等 |
 | **桌面应用** | 独立应用 | Diff review、并行会话 |
 | **Web 应用** | claude.ai/code | 无需安装，云端协作 |
-| **CI/CD** | GitHub/GitLab Actions | 自动化工作流 |
 
 ### 🔌 MCP 协议集成
 
@@ -70,144 +61,305 @@ Claude Code 适应你的工作环境：
 - **GitHub**：查看 issues 和 PRs
 - **Jira**：管理项目任务
 - **Figma**：查看 UI 设计
-- **Slack**：团队协作
 - **数据库**：查询数据
 - 以及更多...
 
 ### 🤖 Agent 与技能系统
 
-Claude Code 的核心是 **Agent 系统**：
+- **Subagents**：专门的子代理处理特定任务（规划、架构、代码审查、TDD 指导等）
+- **Skills**：可复用的工作流（`/plan`、`/tdd`、`/code-review` 等）
 
-- **Subagents**：专门的子代理处理特定任务
-  - `planner`：功能规划
-  - `architect`：架构设计
-  - `code-reviewer`：代码审查
-  - `tdd-guide`：TDD 指导
-  - 等 15+ 个内置 agents
+## 安装
 
-- **Skills**：可复用的工作流
-  - `/plan`：创建实施计划
-  - `/tdd`：TDD 工作流
-  - `/code-review`：代码审查
-  - 等 30+ 个内置 skills
+### 方法 1：原生安装（推荐）
 
-## 与其他工具对比
-
-### vs Cursor
-
-| 维度 | Cursor | Claude Code |
-|------|--------|-------------|
-| **AI 模型** | 自有模型（基于 GPT-4） | Claude 3.5/4.5 Sonnet/Opus |
-| **代码理解** | 优秀 | **卓越**（更长上下文） |
-| **Agent 能力** | 基础 | **先进**（多 Agent 协作） |
-| **工具集成** | IDE 内置 | **全栈**（终端+IDE+Web+CI） |
-| **扩展性** | MCP 兼容 | **MCP 原生**，300+ 集成 |
-| **开源性** | 闭源 | **开放**插件生态 |
-
-### vs GitHub Copilot
-
-| 维度 | Copilot | Claude Code |
-|------|---------|-------------|
-| **主要功能** | 代码补全 | **全功能 Agent** |
-| **交互方式** | 单行补全 | **对话式规划** |
-| **理解范围** | 当前文件 | **整个代码库** |
-| **行动能力** | 建议代码 | **直接执行** |
-| **工作流集成** | 编辑器 | **DevOps 全流程** |
-
-### vs ChatGPT/Claude Web
-
-| 维度 | Web 聊天 | Claude Code |
-|------|---------|-------------|
-| **代码库感知** | ❌ 需要手动粘贴 | ✅ **自动理解** |
-| **文件操作** | ❌ 复制粘贴 | ✅ **直接编辑** |
-| **命令执行** | ❌ 手动运行 | ✅ **自动执行** |
-| **上下文保持** | 短对话 | **长会话** + 持久化 |
-| **开发集成** | 无 | **深度集成** Git、CI/CD |
-
-## 适用场景
-
-### 个人开发者
-
-- **快速原型**：从想法到可运行代码
-- **代码理解**：快速上手新项目
-- **Bug 调试**：分析日志、定位问题
-- **重构优化**：安全重构、性能优化
-
-### 团队协作
-
-- **代码审查**：自动化 PR review
-- **知识传递**：文档化团队经验
-- **标准化**：统一的代码风格和模式
-- **CI/CD**：自动化测试和部署
-
-### 教育学习
-
-- **学习新语言**：实例教学、即时反馈
-- **理解架构**：可视化代码结构
-- **最佳实践**：学习行业标准
-
-### 企业应用
-
-- **遗留代码迁移**：现代化老项目
-- **文档生成**：API 文档、架构文档
-- **合规检查**：安全扫描、规范验证
-
-## 技术架构
-
-### Agent 模型
-
-Claude Code 采用 **Agent 架构**：
-
-```
-┌─────────────────────────────────────┐
-│         Claude Code Agent           │
-├─────────────────────────────────────┤
-│                                      │
-│  ┌─────────────┐  ┌──────────────┐  │
-│  │  Planner    │──│  Executor    │  │
-│  │  (规划)     │  │  (执行)      │  │
-│  └─────────────┘  └──────────────┘  │
-│         │                │          │
-│         ↓                ↓          │
-│  ┌─────────────┐  ┌──────────────┐  │
-│  │ Subagents   │  │   Tools      │  │
-│  │ (子代理)    │  │   (工具)     │  │
-│  └─────────────┘  └──────────────┘  │
-└─────────────────────────────────────┘
+**macOS / Linux / WSL**
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-### 工作流程
+**Windows (PowerShell)**
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
 
-1. **理解需求**：分析你的请求
-2. **制定计划**：调用规划 agent
-3. **执行操作**：使用工具系统
-4. **验证结果**：运行测试、检查输出
-5. **迭代优化**：根据反馈调整
+**Windows (CMD)**
+```cmd
+curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
+```
 
-## 成功案例
+### 方法 2：包管理器
 
-### Hackathon 获奖项目
+**Homebrew (macOS / Linux)**
+```bash
+brew install --cask claude-code
+```
 
-> "我们使用 Claude Code 在 48 小时内构建了 [zenith.chat](https://zenith.chat)，并赢得了 Anthropic x Forum Ventures Hackathon。"
->
-> — @affaanmustafa, Everything Claude Code 作者
+**WinGet (Windows)**
+```powershell
+winget install Anthropic.ClaudeCode
+```
 
-### 企业级应用
+### 验证安装
 
-- **Stripe**：使用 Claude Code 进行代码审查
-- **Notion**：集成到开发工作流
-- **多家初创公司**：作为主要的 AI 编程助手
+```bash
+claude --version
+```
+
+你应该看到类似的输出：
+```
+Claude Code CLI v2.1.0
+```
+
+## 首次使用
+
+### 1. 启动 Claude Code
+
+```bash
+claude
+```
+
+### 2. 身份验证
+
+首次运行时，你会看到：
+
+```
+┌────────────────────────────────────┐
+│  Welcome to Claude Code!           │
+│                                    │
+│  Please log in to continue.        │
+│                                    │
+│  [1] Log in with browser           │
+│  [2] Enter API key manually        │
+└────────────────────────────────────┘
+
+Your choice:
+```
+
+**选择方式 1**（推荐）：在浏览器中登录
+- 系统会打开浏览器
+- 登录你的 Claude 账户
+- 授权成功后返回终端
+
+**选择方式 2**：手动输入 API key
+- 从 [console.anthropic.com](https://console.anthropic.com) 获取 API key
+- 粘贴到终端
+
+> 💡 **提示**：Claude Code 需要 Claude 订阅（Pro、Max、Teams 或 Enterprise）或 API key。
+
+### 3. Hello World
+
+登录成功后，你将看到交互式提示符：
+
+```bash
+✓ Connected to Claude
+
+Your conversation history will be saved to:
+  ~/.claude/sessions/
+
+User>
+```
+
+尝试你的第一个命令：
+
+```bash
+User> 你好，请介绍一下你自己
+```
+
+Claude Code 会回复自我介绍。
+
+## 基础使用
+
+### 交互模式
+
+```bash
+claude
+
+User> 解释这个函数
+Agent> [分析文件中的函数...]
+
+User> 帮我重构这段代码
+Agent> [重构代码...]
+
+User> 运行测试
+Agent> [执行测试命令...]
+```
+
+### 单次查询
+
+```bash
+# 基础用法
+claude -p "解释这个项目"
+
+# 管道输入
+cat app.log | claude -p "分析这个日志文件"
+
+# Git diff
+git diff | claude -p "review 这些变更"
+```
+
+### 继续会话
+
+```bash
+# 继续最近的会话
+claude -c "现在运行测试"
+
+# 恢复特定会话
+claude -r "auth-refactor"
+
+# 交互式选择
+claude -r
+```
+
+## 你的第一个任务
+
+### 任务：分析项目结构
+
+```bash
+# 1. 启动 Claude Code
+claude
+
+# 2. 询问项目结构
+User> 请分析这个项目的结构，解释主要目录和文件的作用
+
+# 3. Claude Code 会：
+#    - 使用 Glob 查看文件结构
+#    - 使用 Read 读取关键文件
+#    - 总结项目架构
+#    - 提供可视化图表
+
+# 4. 继续对话
+User> 这个项目用了哪些主要技术栈？
+
+# 5. 保存会话
+User> /save "项目分析"
+```
+
+### 任务：创建新功能
+
+```bash
+# 1. 规划功能
+User> /plan "添加用户认证功能"
+
+# Claude Code 会：
+# - 分析现有代码
+# - 设计认证流程
+# - 列出实施步骤
+# - 创建 TODO 列表
+
+# 2. 实施 TDD
+User> /tdd "实现登录功能"
+
+# Claude Code 会：
+# - 编写测试
+# - 实现代码
+# - 运行测试
+# - 确保通过
+
+# 3. 代码审查
+User> /code-review
+
+# Claude Code 会：
+# - 检查代码质量
+# - 识别潜在问题
+# - 提供改进建议
+
+# 4. 提交变更
+User> 创建 commit
+
+# Claude Code 会：
+# - 生成规范的 commit message
+# - 执行 git commit
+```
+
+## 配置（可选）
+
+### 基础配置文件
+
+创建 `~/.claude/settings.json`：
+
+```json
+{
+  "model": "claude-sonnet-4-5-20250929",
+  "permissions": {
+    "mode": "default"
+  },
+  "agent": {
+    "temperature": 0.7
+  }
+}
+```
+
+### 项目级配置
+
+在项目根目录创建 `.claude/settings.json`：
+
+```json
+{
+  "model": "claude-sonnet-4-5-20250929",
+  "tools": ["Read", "Edit", "Write", "Bash", "Glob", "Grep"],
+  "allowedTools": ["Bash(git *)", "Bash(npm test)"]
+}
+```
+
+### 环境变量
+
+```bash
+# 设置默认模型
+export CLAUDE_MODEL="claude-sonnet-4-5-20250929"
+
+# 设置 API key
+export ANTHROPIC_API_KEY="your-api-key-here"
+```
+
+## 常用命令
+
+```bash
+# 显示版本
+claude --version
+
+# 显示帮助
+claude --help
+
+# 启动交互模式
+claude
+
+# 单次查询
+claude -p "your query"
+
+# 继续最近会话
+claude -c
+
+# 恢复特定会话
+claude -r "session-name"
+
+# 更新 Claude Code
+claude update
+
+# 配置 MCP 服务器
+claude mcp
+```
 
 ## 下一步
 
-现在你已经了解了 Claude Code 是什么，继续学习：
+现在你已经成功安装并运行了 Claude Code！
 
-- [快速开始](/guide/01-foundation/quickstart) - 5 分钟上手
-- [基本概念](/guide/01-foundation/concepts) - 理解核心概念
-- [配置示例](/guide/07-config-library/quick-start) - 获取即用配置
+### 推荐学习路径
 
-## 参考资源
+1. **基本概念** → 理解 Agent、Tools、Session
+2. **CLI 命令详解** → 掌握所有命令和标志
+3. **配置管理** → 自定义你的环境
+4. **实战教程** → 学习真实场景应用
 
-- [Claude Code 官方文档](https://code.claude.com/docs/en/overview)
-- [Everything Claude Code](https://github.com/affaan-m/everything-claude-code) - 41K+ stars
-- [Anthropic 官网](https://www.anthropic.com)
+### 快速链接
+
+- [基本概念](/guide/01-foundation/concepts) - 深入理解核心概念
+- [CLI 命令详解](/guide/02-core/cli-commands) - 掌握所有命令
+- [配置管理](/guide/01-foundation/configuration) - 配置你的环境
+- [故障排除](/guide/06-reference/troubleshooting) - 解决常见问题
+
+---
+
+**恭喜！你已成功安装 Claude Code 🎉**
+
+继续探索：[基本概念 →](/guide/01-foundation/concepts)
