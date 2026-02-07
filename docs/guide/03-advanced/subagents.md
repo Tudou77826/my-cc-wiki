@@ -1,267 +1,378 @@
 ---
 title: 子代理
-description: 使用专业子代理处理特定任务
+description: 创建和使用专业子代理处理特定任务
 ---
 
 # 子代理
 
-Claude Code 可以为不同类型的专业任务委托给专门的子代理，获得更专业、更深入的帮助。
+Claude Code 可以创建专业子代理（Agents），每个子代理有独立的上下文窗口、自定义的系统提示和专门的工具集。
 
 ---
 
-## 什么是子代理
+## Agent 管理界面
 
-子代理是针对特定领域优化的专业助手：
-
-- 🏗️ **Planner**：制定详细的实施计划
-- 🏛️ **Architect**：设计软件架构和技术方案
-- 🔍 **Code Reviewer**：审查代码质量
-- 🧪 **TDD Guide**：测试驱动开发指导
-- 🐛 **Debugger**：调试和分析问题
-
----
-
-## 使用子代理
-
-### 制定计划
+在 Claude Code 中输入 `/agents` 即可打开 Agent 管理界面：
 
 ```bash
-User> /plan "实现用户认证系统"
+User> /agents
 
-# Planner 子代理会：
-# 1. 分析现有代码
-# 2. 设计认证方案
-# 3. 列出实施步骤
-# 4. 创建任务清单
-```
-
-### 代码审查
-
-```bash
-User> /code-review
-
-# Code Reviewer 子代理会：
-# 1. 检查代码质量
-# 2. 识别潜在问题
-# 3. 提供改进建议
-# 4. 确保最佳实践
-```
-
-### TDD 开发
-
-```bash
-User> /tdd "实现登录功能"
-
-# TDD Guide 子代理会：
-# 1. 先编写测试
-# 2. 实现代码
-# 3. 运行测试验证
-# 4. 重构优化
+# 会显示：
+# - 当前可用的 agents
+# - 创建新 agent 的选项
+# - 内置 agents 列表
 ```
 
 ---
 
-## 实际场景
+## 内置 Agents
 
-### 场景1：架构设计
+Claude Code 自带几个内置 agents：
 
-```bash
-User> /plan "设计一个微服务架构"
-
-# Architect 子代理分析后：
-✓ 服务拆分方案
-✓ API 设计
-✓ 数据流设计
-✓ 技术选型建议
-
-User> 看起来不错，开始实施第一步
-
-# 继续执行计划...
-```
-
-### 场景2：代码质量提升
-
-```bash
-User> /code-review
-
-# Code Reviewer 检查后：
-⚠️ 发现 5 个潜在问题：
-1. UserService 中缺少输入验证
-2. 密码未加密存储
-3. 缺少错误处理
-4. 未使用事务
-5. 缺少日志记录
-
-User> 帮我修复这些问题
-
-# 开始修复...
-```
-
-### 场景3：TDD 开发流程
-
-```bash
-User> /tdd "添加用户注册功能"
-
-# TDD Guide 引导：
-第一步：编写失败的测试
-→ [创建测试文件]
-
-第二步：实现最简单的代码
-→ [编写最小实现]
-
-第三步：运行测试通过
-→ [测试通过 ✅]
-
-第四步：重构优化
-→ [重构代码]
-```
-
----
-
-## 子代理 vs 通用对话
-
-### 通用对话
-
-```bash
-User> 实现用户认证
-
-# 主 Agent 会：
-# - 理解需求
-# - 直接开始实现
-# - 处理所有细节
-```
-
-### 使用子代理
-
-```bash
-User> /plan "实现用户认证"
-
-# Planner 子代理会：
-# - 深入分析
-# - 制定详细计划
-# - 列出所有步骤
-# - 考虑边界情况
-```
-
-**区别**：子代理更专业、更深入，专注于特定领域。
-
----
-
-## 可用子代理
-
-### Planner（规划者）
+### Plan
 
 **用途**：制定详细的实施计划
 
 ```bash
-User> /plan "任务描述"
+# 在对话中选择 Plan agent
+User> [选择 Plan agent]
+
+User> 实现用户认证系统
+
+# Plan agent 会：
+# - 深入分析需求
+# - 制定详细步骤
+# - 考虑依赖关系
+# - 创建任务清单
 ```
 
-**适合**：
-- 复杂功能开发
-- 重构项目
-- 架构升级
+### Explore
 
-### Code Reviewer（代码审查者）
-
-**用途**：审查代码质量和最佳实践
+**用途**：快速探索和理解代码库
 
 ```bash
-User> /code-review
+# 使用轻量级的 Explore agent
+# Model: Haiku (快速响应)
 ```
 
-**适合**：
-- 提交前检查
-- 代码质量提升
-- 学习最佳实践
+### General-purpose
 
-### TDD Guide（TDD指导者）
-
-**用途**：测试驱动开发指导
+**用途**：日常开发任务的默认 agent
 
 ```bash
-User> /tdd "功能描述"
+# Model: Sonnet (平衡性能)
+# 大多数对话的默认选择
 ```
 
-**适合**：
-- TDD 开发
-- 测试先行
-- 重构保障
+---
 
-### Debugger（调试者）
+## 创建自定义 Agent
 
-**用途**：调试和分析问题
+### 打开创建界面
 
 ```bash
-User> /debug "问题描述"
+User> /agents
+
+# 选择 "Create new agent"
 ```
 
-**适合**：
-- Bug 定位
-- 性能分析
-- 错误追踪
+### Agent 配置项
 
-### Architect（架构师）
+创建 agent 时需要设置：
 
-**用途**：设计软件架构
+#### 1. 基本信息
+
+- **名称**：如 "Code Reviewer"
+- **描述**：这个 agent 的用途
+
+#### 2. Model 选择
+
+- **Haiku**：快速任务
+- **Sonnet**：日常任务
+- **Opus**：复杂推理
+
+#### 3. System Prompt（系统提示）
+
+定义 agent 的角色和行为：
+
+```markdown
+你是专业的代码审查者，专注于：
+- 代码质量
+- 最佳实践
+- 潜在问题
+- 改进建议
+
+请始终：
+- 建设性地提出问题
+- 提供具体的改进方案
+- 遵循项目代码规范
+```
+
+#### 4. 工具权限
+
+选择 agent 可以使用的工具：
+
+```json
+{
+  "allowedTools": ["Read", "Edit", "Grep"],
+  "disallowedTools": ["Bash(rm *)"]
+}
+```
+
+---
+
+## 实际示例
+
+### 创建 Code Reviewer
 
 ```bash
-User> /architect "系统需求"
+User> /agents
+> Create new agent
+
+# 配置：
+Name: Code Reviewer
+Description: 审查代码质量和最佳实践
+Model: Sonnet
+
+System Prompt:
+你是代码审查专家，专注于：
+- 代码质量和可维护性
+- 潜在的 bug 和边界情况
+- 最佳实践和设计模式
+- 性能优化建议
+
+审查时请：
+1. 先指出优点
+2. 然后列出问题
+3. 提供具体的改进建议
+4. 解释为什么这样改进
+
+Tools: Read, Grep, Glob
 ```
 
-**适合**：
+### 使用 Code Reviewer
+
+```bash
+User> /agents
+> [选择 Code Reviewer]
+
+User> 审查这段代码
+
+# Code Reviewer 会按照系统提示中的角色进行审查
+```
+
+### 创建 Tech Lead
+
+```bash
+User> /agents
+> Create new agent
+
+# 配置：
+Name: Tech Lead
+Description: 技术决策和架构设计
+Model: Opus
+
+System Prompt:
+你是技术负责人，负责：
+- 架构设计决策
+- 技术选型
+- 代码规范制定
+- 团队最佳实践
+
+做决策时请考虑：
+- 可扩展性
+- 可维护性
+- 团队技术水平
+- 项目时间线
+```
+
+---
+
+## Agent 场景示例
+
+### 场景1：代码审查流程
+
+```bash
+# 1. 使用 Code Reviewer
+User> /agents > Code Reviewer
+User> 审查最近的提交
+
+# [获得专业的代码审查意见]
+
+# 2. 切换到 Plan agent
+User> /agents > Plan
+User> 根据审查意见制定改进计划
+
+# [获得详细的实施步骤]
+
+# 3. 切换回 General-purpose
+User> /agents > General-purpose
+User> 开始实施改进
+```
+
+### 场景2：架构讨论
+
+```bash
+# 使用 Opus 模型的 agent 进行深度思考
+User> /agents > Create new agent
+
+Name: Architect
+Model: Opus
+
+System Prompt:
+你是系统架构师，专注于：
 - 系统设计
 - 技术选型
-- 架构评审
+- 架构权衡
+- 长期规划
+
+User> 设计一个微服务架构
+
+# [获得深入的架构分析]
+```
+
+### 场景3：快速代码探索
+
+```bash
+# 使用 Haiku 模型的 Explore agent 快速理解代码
+User> /agents > Explore
+
+User> 这个项目是做什么的？
+
+# [快速获得项目概览]
+```
+
+---
+
+## Agent 管理
+
+### 查看 Agents
+
+```bash
+User> /agents
+
+# 显示所有可用 agents：
+# - Built-in agents
+# - 自定义 agents
+```
+
+### 切换 Agent
+
+```bash
+# 方式1：通过界面
+User> /agents
+> [选择要切换的 agent]
+
+# 方式2：直接指定（如果支持）
+User> @Code Reviewer 审查这段代码
+```
+
+### 删除 Agent
+
+```bash
+User> /agents
+> [选择自定义 agent]
+> Delete
+```
 
 ---
 
 ## 最佳实践
 
-### 1. 选择合适的子代理
+### 1. 何时使用不同的 Agent
 
 ```bash
 # ✅ 根据任务类型选择
-User> /plan "实现新功能"      # 规划阶段
-User> /tdd "开发核心逻辑"      # TDD开发
-User> /code-review            # 代码审查
+Plan agent      → 规划阶段
+Explore agent   → 理解代码
+Code Reviewer   → 代码审查
+General-purpose → 日常开发
 
-# ❌ 不分场景
-User> 所有任务都用 /plan
+# ✅ 根据复杂度选择模型
+Haiku  → 快速探索
+Sonnet → 常规任务
+Opus   → 复杂推理
 ```
 
-### 2. 结合使用
+### 2. 定义清晰的系统提示
 
 ```bash
-# 规划 → 开发 → 审查
-User> /plan "实现支付系统"
-→ [详细计划]
+# ✅ 好的系统提示
+角色明确 + 职责清晰 + 输出格式
 
-User> /tdd "核心支付逻辑"
-→ [TDD开发]
+你是数据科学家，负责：
+- 数据分析
+- 模型训练
+- 结果可视化
 
-User> /code-review
-→ [质量检查]
+输出格式：
+1. 数据摘要
+2. 分析方法
+3. 可视化图表
+4. 结论建议
+
+# ❌ 模糊的系统提示
+"你很聪明，帮我做数据分析"
 ```
 
-### 3. 明确需求
+### 3. 合理的工具权限
 
 ```bash
-# ✅ 提供清晰的需求
-User> /plan "实现JWT认证，包含刷新token机制"
+# ✅ 只读 agent
+{
+  "allowedTools": ["Read", "Grep"]
+}
 
-# ❌ 需求模糊
-User> /plan "搞个认证"
+# ✅ 审查 agent
+{
+  "allowedTools": ["Read", "Edit"],
+  "disallowedTools": ["Bash(rm *)"]
+}
+
+# ❌ 过于宽松
+{
+  "allowedTools": ["*"]  // 危险
+}
 ```
+
+---
+
+## 配置文件方式
+
+除了使用 `/agents` 界面，也可以通过配置文件创建 agents：
+
+### 项目级 Agents
+
+创建 `.claude/agents.json`：
+
+```json
+{
+  "code-reviewer": {
+    "description": "代码审查专家",
+    "model": "claude-sonnet-4-5-20250929",
+    "systemPrompt": "你是代码审查专家...",
+    "allowedTools": ["Read", "Grep", "Glob"]
+  },
+  "architect": {
+    "description": "架构设计师",
+    "model": "claude-opus-4-5-20251101",
+    "systemPrompt": "你是系统架构师...",
+    "allowedTools": ["Read", "Write", "Edit"]
+  }
+}
+```
+
+### 全局 Agents
+
+创建 `~/.claude/agents.json`，格式相同。
 
 ---
 
 ## 提示
 
-- 子代理由主 Agent 自动调用，无需手动配置
-- 每个子代理都有专长的领域和专业知识
-- 可以在对话中随时切换子代理
-- 子代理会记住上下文，保持对话连贯
+- **内置 agents 始终可用**：Plan、Explore、General-purpose
+- **自定义 agents**：存储在项目中或全局配置
+- **上下文独立**：每个 agent 有自己的上下文窗口
+- **工具隔离**：可以限制每个 agent 能使用的工具
 
 ---
 
@@ -269,24 +380,24 @@ User> /plan "搞个认证"
 
 ### 核心要点
 
-- ✅ **专业分工**：每个子代理专注特定领域
-- ✅ **更深入**：比通用对话更专业
-- ✅ **简单使用**：通过斜杠命令调用
-- ✅ **无缝切换**：随时可以切换不同子代理
+- ✅ **专业分工**：不同任务使用专门的 agent
+- ✅ **独立上下文**：每个 agent 有独立的记忆
+- ✅ **自定义提示**：为 agent 定义专门的角色
+- ✅ **工具限制**：控制 agent 的能力范围
 
-### 何时使用子代理
+### 何时使用 Agents
 
-- 📋 **复杂任务**：需要详细规划
-- 🔍 **代码审查**：需要专业检查
-- 🧪 **TDD 开发**：需要测试指导
-- 🐛 **问题分析**：需要深入调试
+- 📋 **规划阶段**：使用 Plan agent
+- 🔍 **代码探索**：使用 Explore agent
+- 🔎 **代码审查**：创建 Code Reviewer agent
+- 🏗️ **架构设计**：创建 Architect agent
 
-### 何时使用主 Agent
+### 创建建议
 
-- 💬 **日常对话**：一般性问答
-- ⚡ **快速任务**：简单修改
-- 🔄 **常规操作**：文件操作、Git 等
+- 从简单开始：先创建 1-2 个 agents
+- 明确用途：每个 agent 有清晰的职责
+- 逐步优化：根据使用效果调整系统提示
 
 ---
 
-**下一步：[系统提示](/guide/03-advanced/custom-prompts)**
+**下一步：[自定义系统提示](/guide/03-advanced/custom-prompts)**
