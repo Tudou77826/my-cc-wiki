@@ -119,10 +119,10 @@ function sidebarGuide() {
       text: '高级特性',
       collapsed: true,
       items: [
-        { text: 'Agent 技能系统', link: '/guide/03-advanced/agent-skills' },
-        { text: 'MCP 协议集成', link: '/guide/03-advanced/mcp-protocol' },
-        { text: 'Subagents 子代理', link: '/guide/03-advanced/subagents' },
+        { text: '子代理', link: '/guide/03-advanced/subagents' },
         { text: '自定义系统提示', link: '/guide/03-advanced/custom-prompts' },
+        { text: 'MCP 协议集成', link: '/guide/03-advanced/mcp-protocol' },
+        { text: 'Agent 技能系统', link: '/guide/03-advanced/agent-skills' },
         { text: '权限管理', link: '/guide/03-advanced/permissions' }
       ]
     },
