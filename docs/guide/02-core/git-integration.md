@@ -282,15 +282,6 @@ User> 合并到 main 和 develop
 - ✅ **安全操作**：会确认重要操作
 - ✅ **上下文感知**：理解你的工作流程
 
-### 你不需要关心
-
-- ❌ 复杂的 Git 命令参数
-- ❌ 手动编写 commit message
-- ❌ 记住 Git 工作流程细节
-- ❌ 处理原始的 merge conflicts
-
-这些 Git 细节，Claude Code 会帮你处理。
-
 ---
 
 **下一步：[代码执行](/guide/02-core/code-execution)**
