@@ -281,3 +281,23 @@ div[class*='language-'] {
   font-size: 0.875rem;
   color: var(--vp-c-text-2);
 }
+
+/* Mermaid 图表样式 */
+.mermaid {
+  margin: 20px 0;
+  padding: 20px;
+  background: var(--vp-c-bg-soft);
+  border-radius: 8px;
+  text-align: center;
+  overflow: auto;
+}
+
+.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 确保 mermaid 容器在深色模式下可见 */
+.dark .mermaid {
+  background: rgba(255, 255, 255, 0.05);
+}

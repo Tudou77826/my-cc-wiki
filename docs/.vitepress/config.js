@@ -12,7 +12,8 @@ export default defineConfig({
     ['meta', { property: 'og:locale', content: 'zh_CN' }],
     ['meta', { property: 'og:title', content: 'Claude Code 中文文档' }],
     ['meta', { property: 'og:description', content: 'Anthropic Claude Code 完整中文指南' }],
-    ['meta', { property: 'og:image', content: '/og-image.png' }]
+    ['meta', { property: 'og:image', content: '/og-image.png' }],
+    ['script', { src: 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js' }]
   ],
 
   themeConfig: {
@@ -72,10 +73,7 @@ export default defineConfig({
   },
 
   markdown: {
-    lineNumbers: true,
-    config: (md) => {
-      // 这里可以添加 markdown-it 插件
-    }
+    lineNumbers: true
   }
 })
 

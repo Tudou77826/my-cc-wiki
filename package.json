@@ -19,6 +19,9 @@
   "author": "Claude Code 中文文档项目组",
   "license": "MIT",
   "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "markdown-it": "^14.1.0",
+    "markdown-it-mermaid": "^0.2.5",
     "vitepress": "^1.5.0"
   }
 }
