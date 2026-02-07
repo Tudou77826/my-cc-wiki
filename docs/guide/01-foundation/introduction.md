@@ -113,54 +113,48 @@ Claude Code CLI v2.1.0
 
 ## 首次使用
 
-### 1. 启动 Claude Code
+### 1. 配置模型（推荐：智谱 Coding）
+
+对于中国用户，推荐使用**智谱 GLM Coding** 作为 Claude Code 的后端模型，无需 API key 即可使用。
+
+创建或编辑配置文件 `~/.claude/settings.json`：
+
+```json
+{
+  "env": {
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "glm-4.5-air",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "glm-4.7",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm-4.7"
+  }
+}
+```
+
+> 📖 **详细配置**：参考 [智谱 Coding 官方文档](https://docs.bigmodel.cn/cn/coding-plan/tool/claude)
+
+### 2. 启动 Claude Code
 
 ```bash
 claude
 ```
 
-### 2. 身份验证
+### 3. 验证配置
 
-首次运行时，你会看到：
-
-```
-┌────────────────────────────────────┐
-│  Welcome to Claude Code!           │
-│                                    │
-│  Please log in to continue.        │
-│                                    │
-│  [1] Log in with browser           │
-│  [2] Enter API key manually        │
-└────────────────────────────────────┘
-
-Your choice:
-```
-
-**选择方式 1**（推荐）：在浏览器中登录
-- 系统会打开浏览器
-- 登录你的 Claude 账户
-- 授权成功后返回终端
-
-**选择方式 2**：手动输入 API key
-- 从 [console.anthropic.com](https://console.anthropic.com) 获取 API key
-- 粘贴到终端
-
-> 💡 **提示**：Claude Code 需要 Claude 订阅（Pro、Max、Teams 或 Enterprise）或 API key。
-
-### 3. Hello World
-
-登录成功后，你将看到交互式提示符：
+启动后输入 `/status` 检查模型状态：
 
 ```bash
-✓ Connected to Claude
+User> /status
 
-Your conversation history will be saved to:
-  ~/.claude/sessions/
+Model Configuration:
+  Haiku: glm-4.5-air
+  Sonnet: glm-4.7
+  Opus: glm-4.7
 
-User>
+✓ Connected to Zhipu GLM
 ```
 
-尝试你的第一个命令：
+### 4. Hello World
+
+验证成功后，你将看到交互式提示符：
 
 ```bash
 User> 你好，请介绍一下你自己
@@ -280,7 +274,11 @@ User> 创建 commit
 
 ```json
 {
-  "model": "claude-sonnet-4-5-20250929",
+  "env": {
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "glm-4.5-air",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "glm-4.7",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "glm-4.7"
+  },
   "permissions": {
     "mode": "default"
   },
@@ -296,21 +294,25 @@ User> 创建 commit
 
 ```json
 {
-  "model": "claude-sonnet-4-5-20250929",
+  "env": {
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "glm-4.7"
+  },
   "tools": ["Read", "Edit", "Write", "Bash", "Glob", "Grep"],
   "allowedTools": ["Bash(git *)", "Bash(npm test)"]
 }
 ```
 
-### 环境变量
+### 模型选择
 
-```bash
-# 设置默认模型
-export CLAUDE_MODEL="claude-sonnet-4-5-20250929"
+智谱 GLM 模型对应关系：
 
-# 设置 API key
-export ANTHROPIC_API_KEY="your-api-key-here"
-```
+| Claude 模型级别 | 智谱模型 | 用途 |
+|----------------|---------|------|
+| Haiku | glm-4.5-air | 快速任务、简单查询 |
+| Sonnet | glm-4.7 | 日常开发、平衡性能 |
+| Opus | glm-4.7 | 复杂推理、深度分析 |
+
+> 📖 **更多配置**：参考 [智谱 Coding 文档](https://docs.bigmodel.cn/cn/coding-plan/tool/claude)
 
 ## 常用命令
 
