@@ -24,8 +24,9 @@ export default defineConfig({
       '/guide/': sidebarGuide()
     },
 
+    // TODO: 将 Tudou77826 替换为你的 GitHub 用户名
     editLink: {
-      pattern: 'https://github.com/your-username/claude-code-docs/edit/main/docs/:path',
+      pattern: 'https://github.com/Tudou77826/claude-code-docs/edit/main/docs/:path',
       text: '在 GitHub 上编辑此页'
     },
 
@@ -38,12 +39,12 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/your-username/claude-code-docs' }
+      { icon: 'github', link: 'https://github.com/Tudou77826/claude-code-docs' }
     ],
 
     footer: {
       message: '基于 MIT 许可发布',
-      copyright: '© 2025 Claude Code 中文文档社区'
+      copyright: '© 2025'
     },
 
     search: {
@@ -74,7 +75,10 @@ export default defineConfig({
 
   markdown: {
     lineNumbers: true
-  }
+  },
+
+  // TODO: 文档开发完成后移除此配置
+  ignoreDeadLinks: true
 })
 
 function nav() {
@@ -86,8 +90,7 @@ function nav() {
       text: '资源',
       items: [
         { text: 'FAQ', link: '/guide/06-reference/faq' },
-        { text: '更新日志', link: '/guide/06-reference/changelog' },
-        { text: '贡献指南', link: '/guide/09-community/contributing' }
+        { text: '更新日志', link: '/guide/06-reference/changelog' }
       ]
     }
   ]
@@ -120,29 +123,10 @@ function sidebarGuide() {
       collapsed: true,
       items: [
         { text: '子代理', link: '/guide/03-advanced/subagents' },
-        { text: '自定义系统提示', link: '/guide/03-advanced/custom-prompts' },
+        { text: 'CLAUDE.md', link: '/guide/03-advanced/custom-prompts' },
         { text: 'MCP 协议集成', link: '/guide/03-advanced/mcp-protocol' },
-        { text: 'Agent 技能系统', link: '/guide/03-advanced/agent-skills' },
+        { text: 'Agent Skills', link: '/guide/03-advanced/agent-skills' },
         { text: '权限管理', link: '/guide/03-advanced/permissions' }
-      ]
-    },
-    {
-      text: '平台集成',
-      collapsed: true,
-      items: [
-        { text: 'IDE 集成', link: '/guide/04-platforms/ide-integration' },
-        { text: '桌面与 Web 应用', link: '/guide/04-platforms/desktop-web' },
-        { text: 'CI/CD 集成', link: '/guide/04-platforms/ci-cd' },
-        { text: '第三方集成', link: '/guide/04-platforms/third-party' }
-      ]
-    },
-    {
-      text: '实战教程',
-      collapsed: true,
-      items: [
-        { text: '场景化教程', link: '/guide/05-tutorials/scenario-tutorials' },
-        { text: '最佳实践', link: '/guide/05-tutorials/best-practices' },
-        { text: '案例研究', link: '/guide/05-tutorials/case-studies' }
       ]
     },
     {
@@ -169,6 +153,15 @@ function sidebarGuide() {
       ]
     },
     {
+      text: '实战教程',
+      collapsed: true,
+      items: [
+        { text: '场景化教程', link: '/guide/05-tutorials/scenario-tutorials' },
+        { text: '最佳实践', link: '/guide/05-tutorials/best-practices' },
+        { text: '案例研究', link: '/guide/05-tutorials/case-studies' }
+      ]
+    },
+    {
       text: '参考资源',
       collapsed: true,
       items: [
@@ -177,15 +170,6 @@ function sidebarGuide() {
         { text: '故障排除', link: '/guide/06-reference/troubleshooting' },
         { text: 'FAQ', link: '/guide/06-reference/faq' },
         { text: '术语表', link: '/guide/06-reference/glossary' }
-      ]
-    },
-    {
-      text: '社区贡献',
-      collapsed: true,
-      items: [
-        { text: '贡献指南', link: '/guide/09-community/contributing' },
-        { text: '配置分享', link: '/guide/09-community/sharing' },
-        { text: '精选配置', link: '/guide/09-community/featured' }
       ]
     }
   ]
