@@ -1,10 +1,15 @@
 // 主题自定义入口
 import DefaultTheme from 'vitepress/theme'
 import './styles/main.css'
+import DocCardGrid from './components/DocCardGrid.vue'
+import DocCard from './components/DocCard.vue'
 
 export default {
   extends: DefaultTheme,
-  enhanceApp(ctx) {
+  enhanceApp({ app }) {
+    app.component('DocCardGrid', DocCardGrid)
+    app.component('DocCard', DocCard)
+
     // 在应用挂载后注入 mermaid 脚本
     if (typeof window !== 'undefined') {
       // 动态加载 mermaid 渲染脚本
