@@ -5,6 +5,11 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![VitePress](https://img.shields.io/badge/VitePress-1.5-646CFF?logo=vitepress)](https://vitepress.dev/)
 
+
+## 在线部署
+https://my-cc-wiki.vercel.app/
+
+
 ## 简介
 
 这是 Claude Code 的中文技术文档项目，记录使用 Claude Code 进行开发的相关知识。
